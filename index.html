@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WolfAuction - Domina las Subastas en EE. UU.</title>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+
+  <!-- Metatags para SEO -->
+  <meta name="description"
+    content="WolfAuction te enseña a invertir en subastas de activos en EE. UU. y a convertirlas en un negocio rentable. Descubre cómo comprar barato y vender con ganancias sustanciales.">
+  <meta name="keywords"
+    content="subastas, activos, estados unidos, inversión, negocios, ganancias, wolfauction, curso online, mentoría">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:title" content="WolfAuction - El Curso Práctico de Subastas en EE. UU.">
+  <meta property="og:description"
+    content="Aprende a dominar el mundo de las subastas de activos en EE. UU. con nuestro enfoque práctico y directo.">
+  <meta property="og:image" content="/logo/Logo-WolfAuction.png">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WolfAuction - El Curso Práctico de Subastas en EE. UU.">
+  <meta name="twitter:description"
+    content="Aprende a dominar el mundo de las subastas de activos en EE. UU. con nuestro enfoque práctico y directo.">
+  <meta name="twitter:image" content="/logo/Logo-WolfAuction.png">
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '814071654616690');
+    fbq('track', 'PageView');
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YT0RCBR4GR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-YT0RCBR4GR');
+  </script>
+
+  <style>
+    .hero-section {
+      padding: clamp(32px, 5vw, 68px) 0 clamp(28px, 4vw, 52px);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: clamp(24px, 4vw, 44px);
+      align-items: center;
+      grid-template-columns: 1.12fr 0.88fr;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid var(--wa-brand);
+      box-shadow: 0 0 28px rgba(40, 192, 255, 0.35);
+      object-fit: cover;
+      background: #0c1016;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 5.2vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      background: linear-gradient(92deg, #ffffff 0%, #e4f7ff 32%, var(--wa-brand) 68%, var(--wa-brand-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 24px;
+      max-width: 56ch;
+      color: var(--wa-muted);
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+    }
+
+    .hero-subtitle strong {
+      color: var(--wa-ink);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 540px;
+    }
+
+    @media (max-width: 520px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-pill {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--wa-brand);
+    }
+
+    .stat-pill span {
+      font-size: 0.78rem;
+      color: var(--wa-muted);
+    }
+
+    .section-block {
+      padding: clamp(28px, 4.5vw, 56px) 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.6vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--wa-muted);
+    }
+
+    .features-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 860px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--wa-border-strong);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(40, 192, 255, 0.18), rgba(180, 77, 255, 0.18));
+      border: 1px solid rgba(40, 192, 255, 0.35);
+      color: var(--wa-brand);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--wa-muted);
+      font-size: 0.92rem;
+    }
+
+    .showcase-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: clamp(20px, 4vw, 36px);
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .showcase-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .showcase-media {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .showcase-media img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .cta-banner {
+      text-align: center;
+      padding: clamp(26px, 4vw, 42px);
+      background:
+        radial-gradient(600px 260px at 50% 0%, rgba(37, 211, 102, 0.14), transparent 70%),
+        var(--wa-card);
+    }
+  </style>
+</head>
+
+<body>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=814071654616690&ev=PageView&noscript=1" /></noscript>
+  <div id="wa-header-mount"></div>
+
+  <main>
+    <!-- Hero + Formulario de Pre-Registro -->
+    <section class="hero-section">
+      <div class="wa-container hero-grid">
+        <div>
+          <div class="hero-brand-row">
+            <img src="/logo/Logo-WolfAuction.png" alt="Logo oficial de WolfAuction" class="hero-logo" />
+            <span class="wa-badge">
+              <span class="wa-badge-dot"></span>
+              Subastas de Activos en EE. UU.
+            </span>
+          </div>
+
+          <h1 class="hero-title">Dominando las Subastas en EE. UU.</h1>
+
+          <p class="hero-subtitle">
+            En <strong>WolfAuction</strong>, te enseñamos a convertir las <strong>subastas</strong> en una fuente real
+            de ingresos. Descubre cómo detectar las mejores oportunidades, comprar al mejor precio y vender con
+            márgenes de ganancia sustanciales en el <strong>mercado</strong> estadounidense.
+          </p>
+
+          <div class="hero-actions" role="group" aria-label="Opciones principales">
+            <a href="/workshop.html" class="wa-btn wa-btn-primary">
+              Próximo Workshop
+            </a>
+            <a href="/curso-wolfauction-eeuu.html" class="wa-btn wa-btn-secondary">
+              Curso en Vivo
+            </a>
+            <a href="https://wa.me/14695596166?text=%C2%BFDe%20qu%C3%A9%20se%20trata%20WolfAuction%3F"
+              class="wa-btn wa-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+              WhatsApp Directo
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>100% Práctico</strong>
+              <span>Casos y subastas reales</span>
+            </div>
+            <div class="stat-pill">
+              <strong>Mercado EE. UU.</strong>
+              <span>Estrategias probadas</span>
+            </div>
+            <div class="stat-pill">
+              <strong>En Vivo</strong>
+              <span>Workshop + Mentoría</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="pre-registro">
+          <div id="index-preregister"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilares -->
+    <section class="section-block">
+      <div class="wa-container">
+        <div class="section-head">
+          <h2>Tu ruta para invertir con ventaja</h2>
+          <p>Aprende el proceso completo sin rodeos: desde encontrar lotes rentables hasta cerrar la venta.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="wa-card feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Detección de Oportunidades</h3>
+            <p>Identifica subastas confiables de activos en EE. UU. y filtra lotes con alta demanda antes de pujar.</p>
+          </article>
+
+          <article class="wa-card feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Compra Estratégica</h3>
+            <p>Calcula tus costos reales, define tu puja máxima y evita los errores típicos de principiantes.</p>
+          </article>
+
+          <article class="wa-card feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Venta y Rentabilidad</h3>
+            <p>Domina los canales de salida para rotar inventario rápido y maximizar tu margen de ganancia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase con imagen existente -->
+    <section class="section-block">
+      <div class="wa-container">
+        <div class="wa-card showcase-card">
+          <div class="showcase-media">
+            <img src="/img/img_main.png" alt="WolfAuction Subastas en Estados Unidos" loading="lazy" />
+          </div>
+          <div>
+            <span class="wa-badge" style="margin-bottom:12px;">
+              <span class="wa-badge-dot"></span>
+              Formación Especializada
+            </span>
+            <h2 style="margin:0 0 12px;font-size:clamp(1.45rem,3.2vw,2rem);line-height:1.2;">
+              Elige cómo quieres empezar hoy
+            </h2>
+            <p style="margin:0 0 20px;color:var(--wa-muted);">
+              Ya sea que quieras una introducción rápida en nuestro próximo <strong>Workshop</strong> o profundizar con el
+              <strong>Curso en Vivo</strong>, tenemos un camino claro para ti.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="/workshop.html" class="wa-btn wa-btn-primary">Ver Workshop</a>
+              <a href="/curso-wolfauction-eeuu.html" class="wa-btn wa-btn-secondary">Ver Curso Completo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA WhatsApp -->
+    <section class="section-block">
+      <div class="wa-container">
+        <div class="wa-card cta-banner">
+          <h2 style="margin:0 0 8px;font-size:clamp(1.35rem,3vw,1.9rem);">¿Tienes dudas antes de registrarte?</h2>
+          <p style="margin:0 auto 20px;max-width:56ch;color:var(--wa-muted);">
+            Escríbenos directamente por WhatsApp y nuestro equipo te orientará sobre el Workshop o el Curso en Vivo.
+          </p>
+          <a href="https://wa.me/14695596166?text=%C2%BFDe%20qu%C3%A9%20se%20trata%20WolfAuction%3F"
+            class="wa-btn wa-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="wa-footer-mount"></div>
+
+  <script type="module" src="/src/pages/index.js"></script>
+</body>
+
+</html>

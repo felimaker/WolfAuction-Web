@@ -1,0 +1,18 @@
+{
+  "name": "wolfauction",
+  "version": "2.0.0",
+  "private": true,
+  "description": "WolfAuction - Domina las Subastas en EE. UU.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
