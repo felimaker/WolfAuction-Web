@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
 
   const expectedSecret = Deno.env.get("WEBHOOK_SECRET");
   const providedSecret = req.headers.get("x-webhook-secret");
-  if (expectedSecret && providedSecret !== expectedSecret) {
+  if (!expectedSecret || providedSecret !== expectedSecret) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },
@@ -132,10 +132,11 @@ Deno.serve(async (req: Request) => {
       .filter(Boolean)
       .join("\n");
 
+    const cleanSubjectName = record.full_name.replace(/[\r\n]+/g, " ").trim();
     const info = await transporter.sendMail({
       from: `"WolfAuction Pre-Registro" <${gmailUser}>`,
       to: notifyTo,
-      subject: `Nuevo pre-registro: ${record.full_name} (${fullPhone})`,
+      subject: `Nuevo pre-registro: ${cleanSubjectName} (${fullPhone})`,
       text,
       html,
     });
