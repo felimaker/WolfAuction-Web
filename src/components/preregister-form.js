@@ -1,5 +1,7 @@
 import { submitPreRegistration } from '../lib/supabase.js';
 
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+
 const COUNTRY_CODES = [
   { code: '+1', label: '🇺🇸 +1 (EE.UU./CA)' },
   { code: '+52', label: '🇲🇽 +52 (México)' },
@@ -19,6 +21,24 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+let turnstileScriptPromise = null;
+function loadTurnstileScript() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+
+  turnstileScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve(window.turnstile);
+    script.onerror = () => reject(new Error('No se pudo cargar la verificación anti-bots.'));
+    document.head.appendChild(script);
+  });
+
+  return turnstileScriptPromise;
 }
 
 export function mountPreRegisterForm(containerId, { source = 'index', title, subtitle } = {}) {
@@ -124,6 +144,8 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
           />
         </div>
 
+        <div id="waTurnstile-${containerId}" style="display:flex;justify-content:center;min-height:65px;"></div>
+
         <div id="waError-${containerId}" class="wa-error-box" role="alert" aria-live="polite"></div>
 
         <button id="waSubmit-${containerId}" type="submit" class="wa-btn wa-btn-primary" style="width:100%;">
@@ -161,7 +183,34 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
   const successBox = document.getElementById(`waSuccess-${containerId}`);
   const summaryEl = document.getElementById(`waSuccessSummary-${containerId}`);
   const resetBtn = document.getElementById(`waReset-${containerId}`);
+  const turnstileBox = document.getElementById(`waTurnstile-${containerId}`);
   const radios = form.querySelectorAll(`input[name="hasWhatsapp-${containerId}"]`);
+
+  let turnstileToken = '';
+  let turnstileWidgetId = null;
+
+  if (TURNSTILE_SITE_KEY) {
+    loadTurnstileScript()
+      .then((turnstile) => {
+        turnstileWidgetId = turnstile.render(turnstileBox, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: 'dark',
+          callback: (token) => {
+            turnstileToken = token;
+            clearError();
+          },
+          'expired-callback': () => {
+            turnstileToken = '';
+          },
+          'error-callback': () => {
+            turnstileToken = '';
+          }
+        });
+      })
+      .catch(() => {
+        showError('No pudimos cargar la verificación anti-bots. Recarga la página.');
+      });
+  }
 
   function updatePhoneHint() {
     const isWa = form.querySelector(`input[name="hasWhatsapp-${containerId}"]:checked`)?.value === 'yes';
@@ -191,11 +240,17 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
     errorEl.classList.remove('visible');
   }
 
+  function resetTurnstile() {
+    turnstileToken = '';
+    if (window.turnstile && turnstileWidgetId !== null) {
+      window.turnstile.reset(turnstileWidgetId);
+    }
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearError();
 
-    // Honeypot check
     if (form.website && form.website.value.trim() !== '') {
       return;
     }
@@ -226,8 +281,13 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
       return;
     }
 
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      showError('Completa la verificación de seguridad (Cloudflare) antes de enviar.');
+      return;
+    }
+
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Guardando pre-registro...';
+    submitBtn.textContent = 'Verificando y guardando...';
 
     try {
       const result = await submitPreRegistration({
@@ -236,7 +296,8 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
         phoneNumber: phoneRaw,
         hasWhatsapp,
         email,
-        source
+        source,
+        turnstileToken
       });
 
       form.style.display = 'none';
@@ -266,6 +327,7 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
       }
     } catch (err) {
       showError(err.message || 'No pudimos completar tu registro. Intenta nuevamente.');
+      resetTurnstile();
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Completar Pre-Registro';
@@ -275,6 +337,7 @@ export function mountPreRegisterForm(containerId, { source = 'index', title, sub
   resetBtn.addEventListener('click', () => {
     form.reset();
     updatePhoneHint();
+    resetTurnstile();
     successBox.classList.remove('visible');
     form.style.display = 'grid';
   });

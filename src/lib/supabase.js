@@ -1,5 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
-
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
@@ -7,37 +5,41 @@ if (!supabaseUrl || !supabaseKey) {
   console.warn('WolfAuction: Faltan variables VITE_SUPABASE_URL o VITE_SUPABASE_PUBLISHABLE_KEY en .env');
 }
 
-export const supabase =
-  supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
-
 export async function submitPreRegistration({
   fullName,
   countryCode,
   phoneNumber,
   hasWhatsapp,
   email,
-  source = 'index'
+  source = 'index',
+  turnstileToken
 }) {
-  if (!supabase) {
-    throw new Error('La conexión con Supabase no está configurada.');
+  if (!supabaseUrl || !supabaseKey) {
+    throw new Error('La conexión con el servidor no está configurada.');
   }
 
-  const cleanPhone = phoneNumber.replace(/\D/g, '');
   const cleanEmail = email?.trim() ? email.trim().toLowerCase() : null;
 
-  const { error } = await supabase.from('pre_registrations').insert([
-    {
-      full_name: fullName.trim(),
-      phone_country_code: countryCode,
-      phone_number: cleanPhone,
-      has_whatsapp: Boolean(hasWhatsapp),
+  const response = await fetch(`${supabaseUrl}/functions/v1/register-preregistration`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey
+    },
+    body: JSON.stringify({
+      fullName: fullName.trim(),
+      countryCode,
+      phoneNumber: phoneNumber.trim(),
+      hasWhatsapp: Boolean(hasWhatsapp),
       email: cleanEmail,
-      source
-    }
-  ]);
+      source,
+      turnstileToken
+    })
+  });
 
-  if (error) {
-    throw new Error(error.message || 'Error al guardar el pre-registro.');
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || 'No se pudo guardar el pre-registro.');
   }
 
   return {

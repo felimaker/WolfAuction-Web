@@ -13,12 +13,5 @@ CREATE TABLE IF NOT EXISTS public.pre_registrations (
 ALTER TABLE public.pre_registrations ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON public.pre_registrations FROM PUBLIC, anon, authenticated;
-GRANT USAGE ON SCHEMA public TO anon, authenticated;
-GRANT INSERT ON public.pre_registrations TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Allow public pre-registration inserts" ON public.pre_registrations;
-CREATE POLICY "Allow public pre-registration inserts"
-  ON public.pre_registrations
-  FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (true);
