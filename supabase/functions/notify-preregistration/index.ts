@@ -48,19 +48,26 @@ Deno.serve(async (req: Request) => {
     const payload: WebhookPayload = await req.json();
     const record = payload.record;
 
-    if (!record || !record.full_name || !record.phone_number) {
-      return new Response(JSON.stringify({ message: "Ignored: invalid record" }), {
+    if (
+      !payload ||
+      payload.type !== "INSERT" ||
+      payload.table !== "pre_registrations" ||
+      !record ||
+      !record.full_name ||
+      !record.phone_number
+    ) {
+      return new Response(JSON.stringify({ message: "Ignored: invalid event or record" }), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
     }
 
-    const gmailUser = Deno.env.get("GMAIL_USER") || "felicoach@gmail.com";
+    const gmailUser = Deno.env.get("GMAIL_USER");
     const gmailPass = Deno.env.get("GOOGLE_PASS");
-    const notifyTo = Deno.env.get("NOTIFY_TO_EMAIL") || "felicoach@gmail.com";
+    const notifyTo = Deno.env.get("NOTIFY_TO_EMAIL");
 
-    if (!gmailPass) {
-      throw new Error("Missing GOOGLE_PASS secret in Supabase Edge Function.");
+    if (!gmailUser || !gmailPass || !notifyTo) {
+      throw new Error("Missing required mail environment secrets.");
     }
 
     const fullPhone = `${record.phone_country_code || "+1"} ${record.phone_number}`;
